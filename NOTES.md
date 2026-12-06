@@ -1,0 +1,60 @@
+## Symmetric Cryptosystems
+
+
+## asymmetric Cryptosystems
+
+> search for openssl wiki, binaries
+
+## openssl
+
+>  openssl genrsa -out rsa.pem 1024
+
+> openssl rsa -text -in private-key.pem -noout
+
+> openssl rsa -in private-key.pem -pubout -text
+> openssl rsa -in private-key.pem -pubout -out rsa-pub.pem
+
+
+### Encrypt file using pubkey
+
+> openssl pkeyutl -encrypt -inkey rsa-pub.pem -pubin -in file.txt -out encrypted_file.txt
+ 
+
+### Decrypt file using private key
+
+> openssl pkeyutl -decrypt -inkey private-key.pem  -in encrypted_file.txt -out result.txt
+
+
+> Elliptic Curse Cryptography(椭圆曲线密码学)
+
+> openssl ecparam -list_curves 
+
+
+### Generate a ecc key
+
+> openssl ecparam -genkey -name prime256v1 -out ecc-key.pem
+
+
+> openssl ecparam -genkey -name prime256v1 -noout -out ecc-key.pem # don't contain parameters
+
+### PEM(Privacy Enhanced Mail) 
+
+PEM formats refers to the base64 wrapper for a binary format contained within, but does not specify any type or format for the binary data so that a PEM file may contain almost anything base64 encoded and wrapped with BEGIN and END lines
+
+### DER(Distinguished Encoding Rules) 
+
+DER format is created and stored in binary format.so it is a binary encoding for the x.509 certificates and private keys. incontract to PEM files, DER files do not contain human-readable plain text statement such as -----BEGIN PRIVATE KEY----- 
+
+
+print  
+
+> openssl ec -in ecc-key.pem -text 
+
+
+print  binary
+
+> openssl ec -in ecc-key.pem -pubout -out ecc-pub.pem
+
+
+
+
