@@ -57,4 +57,20 @@ print  binary
 
 
 
+Root certificates
+
+
+Generate a certificate 
+
+> openssl req -x509 -sha256 -days 365 -key private-key.pem -out ecc-cert.pem
+
+show certificate file contents
+
+> openssl x509 -in ecc-cert.pem -text -noout 
+Intermediate Certificates
+
+
+Chain of trust
+
+
 
