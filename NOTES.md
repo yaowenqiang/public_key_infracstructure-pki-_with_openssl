@@ -72,5 +72,46 @@ Intermediate Certificates
 
 Chain of trust
 
+certificate version describe the version of the encoded certificate
+
++ v1 when the certificate does not include any extensions
++ v3 extensions are included as well
+
+
+Serial number
+
+the serial number is an alphanumeric string assigned by the certificate authority(CA)
+
+It is unique for every certificate authority(CA)!!!
+
+The issuer name and the serial number is unique to every single certificate
+
+Issuer
+
+The issuer field identifies the entity that has signed and issued the certificate and it includes the distinguished name
+
+
+Subject
+
+This contains the distinguished  name(DN) information for the certificate and includes several parameters:
+
+CN: common Name
+O: organization
+L: locality or city
+S: state or province 
+C: country name
+
+
+extensions - authority key identifier
+
+the authority key identifier(AKI) extension provides the key identifier of the issuing certificate authority(CA) that signed the certificate
+
+This value would match the subject key identifier value of the intermediate CA certificate
+
+for self-signed (root) certificates AKI and SKI are matching
+
+This is the hash value of the subject public key!!!
+
+
 
 
