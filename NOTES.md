@@ -113,5 +113,27 @@ for self-signed (root) certificates AKI and SKI are matching
 This is the hash value of the subject public key!!!
 
 
+extensions - subject key identifier
 
+Ths subject key identifier(SKI) extension provides a means of identifying certificates that contain a particular public key
+
+this is the hash value of the certificate
+
+extensions - basic constrant
+
+This extension indicates whether a certificate is a certificate authority(CA) or not
+
+If the certificate is a CA then additional information such as the depth of the hierarchy it can sign is specified
+
+extensions - key usage
+
+This extension specifies what a particular certificate may be used for
+
+1.) digital signature - when the subject public key is used for certificate signing and entity authentication
+2.) key encipherment - when the subject public key is used for key transport
+
+An example is the TLS handshake when the two applications use asymmetric encryption to wrap around the exchange of a secret key that is ultimately used for the session.
+
+
+> openssl req -x509 -key rsa.key -config certificate.conf -out cert-config.pem
 
